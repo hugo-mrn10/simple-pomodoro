@@ -30,6 +30,11 @@
       line-height: 1;
       user-select: none;
       font-variant-numeric: tabular-nums;
+      opacity: 0.35;
+      transition: opacity 0.3s ease;
+    }
+    #timer.running {
+      opacity: 1;
     }
     .top-info {
       position: absolute;
@@ -265,6 +270,7 @@
     function startTimer() {
       if (isRunning) return;
       isRunning = true;
+      document.getElementById('timer').classList.add('running');
       document.getElementById('play-pause-btn').innerText = '⏸ Pause';
 
       endTime = Date.now() + timeLeft * 1000;
@@ -295,6 +301,7 @@
       isRunning = false;
       clearInterval(interval);
       releaseWakeLock();
+      document.getElementById('timer').classList.remove('running');
       document.getElementById('play-pause-btn').innerText = '▶ Play';
       document.getElementById('action-text').innerText = "Paused. Take a breath, press play when ready.";
     }
@@ -316,6 +323,7 @@
       } else {
         isRunning = false;
         releaseWakeLock();
+        document.getElementById('timer').classList.remove('running');
         document.getElementById('play-pause-btn').innerText = '▶ Play';
         updateContent(true);
       }
