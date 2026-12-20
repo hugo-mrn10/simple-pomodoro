@@ -404,6 +404,7 @@
         osc.stop(ctx.currentTime + 0.25);
       } catch (e) {}
     }
+    document.getElementById('quote-text').innerText = getNextFromPool('quotes', getCurrentPhase(), quotes);
   </script>
 
 </body>
